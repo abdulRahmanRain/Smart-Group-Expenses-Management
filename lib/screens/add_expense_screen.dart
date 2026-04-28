@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smartsplit_groups/screens/payment_method_screen.dart';
 import '../providers/group_provider.dart';
 import '../models/group.dart';
 
@@ -35,11 +36,9 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
   }
 
   void _saveExpense() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Expense saved")),
-    );
+    
 
-    Navigator.pop(context);
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>const PaymentScreen()));
   }
 
   @override
@@ -205,7 +204,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                           _amountController.text.isEmpty)
                           ? null
                           : _saveExpense,
-                      child: Text("Save Expense"),
+                      child: Text("Pay Now"),
                     ),
                   ),
                 ],
